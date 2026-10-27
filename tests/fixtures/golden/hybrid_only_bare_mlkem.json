@@ -1,0 +1,12 @@
+{
+  "profile": "cnsa20",
+  "cbom": {
+    "components": [
+      {
+        "bom-ref": "kem-1",
+        "name": "ML-KEM-768",
+        "usage": "key_exchange"
+      }
+    ]
+  }
+}

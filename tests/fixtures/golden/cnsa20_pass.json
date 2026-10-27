@@ -1,0 +1,1 @@
+{"cbom": {"components": [{"bom-ref": "kem-1", "name": "ML-KEM-768+X25519", "usage": "key_exchange"}, {"bom-ref": "sig-1", "name": "ML-DSA-65", "usage": "signature"}]}, "profile": "cnsa20"}

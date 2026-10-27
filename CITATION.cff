@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "pqblocks-policy"
+version: "0.1.0"
+license: Apache-2.0
+repository-code: "https://github.com/PQBlocks/crypto-policy-engine"
+authors:
+  - name: "The PQBlocks Authors"
+keywords:
+  - post-quantum
+  - pqc
+  - policy
+  - compliance
+  - cnsa
+  - cbom
+abstract: "Policy-as-code engine for post-quantum cryptography compliance and CBOM verification."

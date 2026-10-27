@@ -1,0 +1,1 @@
+{"cbom": {"components": [{"bom-ref": "kg-1", "name": "RSA-2048", "alg": "RSA", "usage": "key_generation"}]}, "profile": "cnsa20"}

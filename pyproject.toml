@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pqblocks-policy"
+version = "0.1.0"
+description = "Policy-as-code engine for post-quantum cryptography compliance and CBOM verification."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+requires-python = ">=3.11"
+authors = [{name = "The PQBlocks Authors"}]
+keywords = ["post-quantum", "pqc", "policy", "compliance", "cnsa", "cbom"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Topic :: Security :: Cryptography",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+]
+dependencies = ["PyYAML", "cryptography"]
+
+[project.optional-dependencies]
+test = ["pytest", "hypothesis"]
+
+[project.scripts]
+pqblocks-policy = "pqblocks_policy.policy:main"
+
+[project.urls]
+Homepage = "https://github.com/PQBlocks/crypto-policy-engine"
+Documentation = "https://github.com/PQBlocks/crypto-policy-engine#readme"
+Source = "https://github.com/PQBlocks/crypto-policy-engine"
+Changelog = "https://github.com/PQBlocks/crypto-policy-engine/blob/main/CHANGELOG.md"
+Issues = "https://github.com/PQBlocks/crypto-policy-engine/issues"
+Security = "https://github.com/PQBlocks/crypto-policy-engine/security/policy"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
