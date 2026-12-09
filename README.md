@@ -82,14 +82,50 @@ for finding in report.findings:
 
 ---
 
-## Architecture & Supported Usage Classes
+## Architecture
 
-`pqblocks-policy` classifies cryptographic assets by their operational role:
+`pqblocks-policy` classifies cryptographic assets by their operational role (`UsageClass`) and evaluates them against declarative rules (`ProfileRule`) loaded into `PolicyEngine`:
 - `UsageClass.KEY_EXCHANGE`: Key encapsulation mechanisms (KEM) and Diffie-Hellman protocols.
 - `UsageClass.SIGNATURE`: Digital signature algorithms for authentication and integrity.
 - `UsageClass.KEY_GENERATION`: Asymmetric and symmetric key derivation operations.
 - `UsageClass.TLS`: Transport layer security cipher suites and protocol configurations.
 - `UsageClass.HASH`: Cryptographic hash functions.
+
+```mermaid
+flowchart TD
+    PROF["YAML/JSON Profile or cnsa20_default()"] --> LOAD["load_profile / parse_profile_dict -> Profile"]
+    ASSETS["Asset List or CycloneDX CBOM (assets_from_cbom)"] --> ENG["PolicyEngine.evaluate(assets)"]
+    LOAD --> ENG
+    ENG --> DEDUP["Deduplicate by (alg, use, ref)"]
+    DEDUP --> CLS["classify_asset (allow-list / deny-list / hybrid-only + _deny_match_key)"]
+    DEDUP --> TLS["check_tls (min_tls_version & required_groups)"]
+    CLS --> REP["ComplianceReport (Verdict.PASS / Verdict.VIOLATION)"]
+    TLS --> REP
+    SCAN["scan / scan_dependencies / scan_container_image"] --> SR["ScanResult & _to_sarif"]
+    CBOM["cbom_sign_cbom / cbom_verify_cbom"] --> ED["Ed25519 Attestation (cryptography)"]
+```
+
+```mermaid
+sequenceDiagram
+    participant Caller as "Application / CLI (main)"
+    participant Loader as "load_profile / cnsa20_default"
+    participant Engine as "PolicyEngine"
+    participant CBOM as "assets_from_cbom"
+
+    Caller->>Loader: load_profile(path) or cnsa20_default()
+    Loader-->>Caller: Profile(rules, min_tls_version, required_groups)
+    opt CBOM input
+        Caller->>CBOM: assets_from_cbom(data)
+        CBOM-->>Caller: tuple[Asset, ...]
+    end
+    Caller->>Engine: PolicyEngine(profile).evaluate(assets)
+    Engine->>Engine: deduplicate (alg, use, ref)
+    loop Each unique Asset
+        Engine->>Engine: classify_asset(asset) against ProfileRule
+    end
+    Engine->>Engine: check_tls(assets_unique)
+    Engine-->>Caller: ComplianceReport(verdict, findings, asset_count, violation_count)
+```
 
 ---
 
