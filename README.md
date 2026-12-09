@@ -3,6 +3,7 @@
 [![PyPI version](https://img.shields.io/pypi/v/pqblocks-policy.svg)](https://pypi.org/project/pqblocks-policy/)
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 [![Python Versions](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13%20%7C%203.14-blue)](https://pypi.org/project/pqblocks-policy/)
+[![Docs](https://img.shields.io/badge/docs-pqblocks.github.io-059669.svg)](https://pqblocks.github.io/packages/policy/)
 
 Policy-as-code engine for evaluating cryptographic posture, post-quantum compliance, and cryptographic bill of materials (CBOM) conformance.
 
@@ -25,6 +26,8 @@ Policy-as-code engine for evaluating cryptographic posture, post-quantum complia
 ```bash
 pip install pqblocks-policy
 ```
+
+Package & documentation: [PyPI (`pqblocks-policy`)](https://pypi.org/project/pqblocks-policy/) · [PQBlocks Docs](https://pqblocks.github.io/packages/policy/)
 
 ### Dependencies
 
